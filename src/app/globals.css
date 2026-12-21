@@ -32,8 +32,8 @@
   --color-muted: light-dark(#3f3f46, #9ca3af);
   --color-subtle: light-dark(#5f5f67, #6b7280);
   --color-faint: light-dark(#8a8a92, #4b5563);
-  /* Brand green for small text: the neon on dark, a deeper green that stays readable on light */
-  --color-accent: light-dark(#188200, #39ff14);
+  /* Brand green as text: the neon on dark, the same green as the headlines on light */
+  --color-accent: light-dark(#22a800, #39ff14);
   /* Large headline highlights: the brightest green of the neon's hue that stays readable on light */
   --color-highlight: light-dark(#22a800, #39ff14);
 
