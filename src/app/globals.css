@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette carried over from the original design */
+  --color-background: #131314;
+  --color-on-background: #e5e2e3;
+  --color-surface: #131314;
+  --color-surface-container-lowest: #0e0e0f;
+  --color-surface-container-low: #1c1b1c;
+  --color-surface-container: #201f20;
+  --color-surface-container-high: #2a2a2b;
+  --color-surface-container-highest: #353436;
+  --color-on-surface: #e5e2e3;
+  --color-on-surface-variant: #baccb0;
+  --color-primary: #efffe3;
+  --color-primary-container: #39ff14;
+  --color-on-primary-container: #107100;
+  --color-surface-tint: #2ae500;
+  --color-secondary: #c6c6c7;
+  --color-secondary-fixed: #e2e2e2;
+  --color-on-tertiary-container: #616063;
+  --color-ink: #0a0a0b;
+  --color-panel: #151517;
+  --color-panel-2: #1a1a1c;
+
+  /* Fonts (CSS variables set by next/font in the root layout) */
+  --font-sans: var(--font-inter), var(--font-cairo), system-ui, sans-serif;
+  --font-display: var(--font-epilogue), var(--font-alexandria), system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), system-ui, sans-serif;
+  --font-arabic-display: var(--font-alexandria), var(--font-cairo), system-ui, sans-serif;
+  --font-arabic-label: var(--font-ibm-arabic), var(--font-cairo), system-ui, sans-serif;
+
+  --text-body-lg: 20px;
+  --text-body-md: 16px;
+  --text-label-caps: 12px;
+
+  --spacing-gutter: 32px;
+  --spacing-section-gap: 160px;
+
+  --animate-fade-up: fade-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-down: fade-down 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+  --animate-hero-zoom: hero-zoom 1.5s ease-out both;
+  --animate-grow-x: grow-x 0.8s ease-out 0.5s both;
+  --animate-progress: progress 10s ease-in-out infinite;
+  --animate-shimmer: shimmer 2s infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-down {
+    from { opacity: 0; transform: translateY(-60px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes hero-zoom {
+    from { opacity: 0; transform: scale(1.2); }
+    to { opacity: 0.3; transform: scale(1.05); }
+  }
+  @keyframes grow-x {
+    from { width: 0; }
+    to { width: 80px; }
+  }
+  @keyframes progress {
+    0% { transform: translateX(-100%); }
+    50% { transform: translateX(150%); }
+    100% { transform: translateX(300%); }
+  }
+  @keyframes shimmer {
+    to { transform: translateX(100%); }
+  }
+}
+
+@utility shadow-brutalist {
+  box-shadow: 4px 4px 0 0 rgb(57 255 20 / 0.4);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+  }
+  html::-webkit-scrollbar {
+    display: none;
+  }
+  ::selection {
+    background-color: var(--color-primary-container);
+    color: var(--color-on-primary-container);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary-container);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Arabic typography: Cairo for text, Alexandria for display, no Latin letter-spacing.
+ * Unlayered on purpose so it wins over Tailwind utilities written for Latin text
+ * (tight tracking and line-height would clip Arabic glyphs).
+ */
+[lang='ar'] {
+  font-family: var(--font-arabic);
+}
+[lang='ar'] :is(h1, .font-display) {
+  font-family: var(--font-arabic-display);
+  letter-spacing: normal;
+  line-height: 1.15;
+}
+[lang='ar'] :is(h2, h3) {
+  font-family: var(--font-arabic);
+  letter-spacing: normal;
+  line-height: 1.25;
+}
+[lang='ar'] p {
+  line-height: 1.8;
+}
+[lang='ar'] :is(.tracking-widest, .tracking-tighter, .tracking-tight, [class*='tracking-[']) {
+  letter-spacing: normal;
+}
+[lang='ar'] :is(.font-mono, .font-label) {
+  font-family: var(--font-arabic-label);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

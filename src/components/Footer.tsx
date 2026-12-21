@@ -1,63 +1,50 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useLanguage } from '../context/LanguageContext';
-import { supabase } from '../lib/supabase';
+import Link from 'next/link';
+import { cacheLife } from 'next/cache';
+import { getDictionary } from '@/dictionaries';
+import { getContent } from '@/lib/data';
+import type { Locale } from '@/lib/i18n';
 
-const Footer: React.FC = () => {
-  const { locale } = useLanguage();
-  const isRTL = locale === 'ar';
-  const [common, setCommon] = useState<any>({});
+async function currentYear() {
+  'use cache';
+  cacheLife('days');
+  return new Date().getFullYear();
+}
 
-  useEffect(() => {
-    const fetchCommon = async () => {
-      const { data } = await supabase.from('site_content').select('*').eq('page', 'common');
-      if (data) {
-        const mapped = data.reduce((acc: any, item: any) => {
-          acc[item.section] = isRTL ? item.content_ar : item.content_en;
-          return acc;
-        }, {});
-        setCommon(mapped);
-      }
-    };
-    fetchCommon();
-  }, [isRTL]);
+const linkClass =
+  'font-display text-[10px] font-bold tracking-widest text-neutral-500 uppercase transition-colors hover:text-primary-container';
+
+export default async function Footer({ locale }: { locale: Locale }) {
+  const dict = getDictionary(locale);
+  const [common, year] = await Promise.all([getContent('common', locale), currentYear()]);
+  const instagram = common.text('social_instagram');
+  const facebook = common.text('social_facebook');
 
   return (
-    <footer className="w-full border-t border-white/10 bg-[#0A0A0B] py-12 lg:py-16 px-6 md:px-12 lg:px-20 xl:px-32" dir={isRTL ? 'rtl' : 'ltr'}>
-      <div className="container mx-auto flex flex-col lg:flex-row justify-between items-center gap-10 lg:gap-8">
-        <div className="flex flex-col gap-4 max-w-sm text-center lg:text-start">
-          <div className="text-xl lg:text-lg font-black text-white italic tracking-tighter select-none">
-            ARAFAT SOMIH
-          </div>
-          {common.footer_desc && (
-            <p className={`text-[10px] text-neutral-500 font-bold uppercase tracking-[0.2em] leading-relaxed ${isRTL ? 'font-tajawal' : 'font-inter'}`}>
-              {common.footer_desc}
-            </p>
+    <footer className="w-full border-t border-white/10 bg-ink px-6 py-12 md:px-12 lg:px-20 lg:py-16 xl:px-32">
+      <div className="container mx-auto flex flex-col items-center justify-between gap-10 lg:flex-row lg:gap-8">
+        <div className="flex max-w-sm flex-col gap-4 text-center lg:text-start">
+          <p className="font-display text-xl font-black tracking-tighter text-white italic select-none lg:text-lg">{dict.brand}</p>
+          {common.text('footer_desc') && (
+            <p className="text-[10px] leading-relaxed font-bold tracking-[0.2em] text-neutral-500 uppercase">{common.text('footer_desc')}</p>
           )}
         </div>
 
-        <div className={`flex gap-6 lg:gap-8 flex-wrap justify-center ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-          <Link to="/" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">{isRTL ? 'الرئيسية' : 'Home'}</Link>
-          <Link to="/work" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">{isRTL ? 'الأعمال' : 'Work'}</Link>
-          <Link to="/awards" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">{isRTL ? 'الجوائز' : 'Awards'}</Link>
-          <Link to="/about" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">{isRTL ? 'عني' : 'About'}</Link>
-          {common.social_instagram && (
-            <a href={common.social_instagram} target="_blank" rel="noreferrer" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">Instagram</a>
-          )}
-          {common.social_facebook && (
-            <a href={common.social_facebook} target="_blank" rel="noreferrer" className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 hover:text-primary-container transition-colors">Facebook</a>
-          )}
-        </div>
+        <nav className="flex flex-wrap justify-center gap-6 lg:gap-8">
+          <Link href={`/${locale}`} className={linkClass}>{dict.nav.home}</Link>
+          <Link href={`/${locale}/work`} className={linkClass}>{dict.nav.work}</Link>
+          <Link href={`/${locale}/awards`} className={linkClass}>{dict.nav.awards}</Link>
+          <Link href={`/${locale}/about`} className={linkClass}>{dict.nav.about}</Link>
+          {instagram && <a href={instagram} target="_blank" rel="noopener noreferrer me" className={linkClass}>Instagram</a>}
+          {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer me" className={linkClass}>Facebook</a>}
+        </nav>
 
-        <div className="font-epilogue font-bold uppercase text-[10px] tracking-widest text-neutral-500 text-center lg:text-end flex flex-col gap-2">
-          <div>© {new Date().getFullYear()} ARAFAT SOMIH. {isRTL ? 'جميع الحقوق محفوظة' : 'ALL RIGHTS RESERVED'}</div>
-          <a href="https://www.linkedin.com/in/abdellahsheikh/" target="_blank" rel="noreferrer" className="hover:text-primary-container transition-colors flex items-center justify-center lg:justify-end gap-1">
-            <span>{isRTL ? 'بواسطة عبداللاه شيخ' : 'BY ABDELLAH SHEIKH'}</span>
+        <div className="font-display flex flex-col gap-2 text-center text-[10px] font-bold tracking-widest text-neutral-500 uppercase lg:text-end">
+          <p>© {year} {dict.brand}. {dict.footer.rights}</p>
+          <a href="https://www.linkedin.com/in/abdellahsheikh/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-primary-container">
+            {dict.footer.credit}
           </a>
         </div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

@@ -1,60 +1,77 @@
 # Arafat Somih — Sports Photography Portfolio
 
-A bilingual (Arabic / English) portfolio website built for a professional football photographer. Visitors browse a cinematic gallery of match photography, awards and the photographer's story, while the owner manages all content from a private dashboard — no code changes needed.
+A bilingual (Arabic / English) portfolio for a professional football photographer, with a private dashboard for managing works, awards, site text and contact messages. One self-contained system that runs on a single VPS: no third-party backend.
 
-![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
-![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+**Stack:** Next.js 16 (App Router, Cache Components) · React 19 · TypeScript · Tailwind CSS 4 · MongoDB · sharp · Docker + Caddy
 
-## Features
+## What's inside
 
-- **Work gallery** — curated photo archive with a dedicated detail page for each shot
-- **Awards** — record of competitions and recognitions
-- **About** — the photographer's story and background
-- **Bilingual** — instant Arabic / English switching with full RTL support
-- **Admin dashboard** — secure login to add, edit and remove works, awards, About content and general site text
-- **Motion design** — smooth page and gallery transitions with Framer Motion
-- **SEO** — per-page meta tags for sharing and search engines
+| | |
+|---|---|
+| **Pages** | Home, Work (gallery), photo detail, Awards, About + contact form: `/ar/...` and `/en/...` |
+| **Dashboard** | `/ar/admin`: works (with automatic EXIF camera data), awards, every site text and image, inbox |
+| **SEO** | Server-rendered HTML, per-page titles/descriptions editable in the dashboard, canonical + `hreflang` alternates, Open Graph/Twitter cards, JSON-LD (Person, WebSite, Photograph, Breadcrumbs, ProfilePage), `sitemap.xml` with images, `robots.txt`, readable photo URLs (`/en/work/the-golden-touch`) |
+| **Performance** | Public pages are prerendered and cached (served in milliseconds); admin edits refresh them instantly. Images are resized and stripped of EXIF/GPS on upload, then served as AVIF/WebP at the size each screen needs with blur placeholders. Self-hosted fonts, SVG icons, no animation library |
+| **Security** | scrypt password hashes, signed httpOnly session cookie, rate-limited login and contact form, every admin action checks the session, uploads validated and re-encoded |
 
-## Architecture
+## Project structure
 
 ```text
 src/
-├── pages/              # Home, Work, PhotoDetail, Awards, About, Admin
-├── components/         # Navbar, Footer, SEO, SectionHeader, Loading
-├── context/            # LanguageContext (AR / EN, direction)
-├── data/ar · data/en   # Static UI copy per language
-└── lib/supabase.ts     # Supabase client
-supabase/migrations/    # Tables (photos, awards, site_content) and access policies
+├── app/
+│   ├── [locale]/              # root layout (html lang/dir), every page lives under /ar or /en
+│   │   ├── (site)/            # pages with footer: home, work, awards, about
+│   │   └── (full)/            # full-screen: work/[slug], admin
+│   ├── media/[...path]/       # serves uploaded images
+│   ├── api/revalidate/        # refresh all cached pages (used by deploy.sh)
+│   ├── sitemap.ts · robots.ts · icon.svg
+├── actions/                   # Server Actions: admin CRUD, login, contact form
+├── components/                # Navbar, Footer, gallery pieces, RichText, JsonLd
+├── dictionaries/              # fixed UI text (ar / en)
+├── lib/
+│   ├── content-schema.ts      # every editable text/image, with defaults → the dashboard is generated from it
+│   ├── data.ts                # cached reads ('use cache' + tags)
+│   ├── db.ts · auth.ts · media.ts · seo.ts · i18n.ts
+└── proxy.ts                   # redirects / → /ar or /en by browser language
+scripts/seed.ts                # first content + images, admin account
 ```
 
-Content is stored in Supabase with public read access and is edited through the authenticated admin dashboard.
+Editable text supports `{word}` to highlight a word and line breaks.
 
-## Getting Started
+## Local development
 
-**Requirements:** Node.js 20+, a Supabase project
+Requirements: Node.js 24, Docker (for MongoDB).
 
 ```bash
+docker run -d --name arafat-mongo -p 127.0.0.1:27017:27017 -v arafat-mongo-data:/data/db mongo:8
+cp .env.example .env          # set AUTH_SECRET, REVALIDATE_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD
 npm install
+npm run seed                  # sample works/awards + downloads their images + creates the admin
+npm run dev                   # http://localhost:3000
 ```
 
-Create a `.env` file:
+## Deploying to a VPS
 
-```env
-VITE_SUPABASE_URL=your-project-url
-VITE_SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-```
-
-Apply the migration in `supabase/migrations/`, then:
+Requirements: a Linux VPS with Docker, and the domain's DNS `A` record (plus `www`) pointing at it. Ports 80 and 443 must be open.
 
 ```bash
-npm run dev       # development server
-npm run deploy    # build and publish to GitHub Pages
+git clone <repo> arafat && cd arafat
+cp .env.example .env          # fill in every value; DOMAIN and NEXT_PUBLIC_SITE_URL use your domain
+./deploy.sh                   # builds, starts mongo + app + caddy (HTTPS is automatic)
+docker compose run --rm tools npm run seed   # first install only
 ```
+
+Then remove `ADMIN_PASSWORD` from `.env`. To update the site later: `git pull && ./deploy.sh`.
+
+| Task | Command |
+|---|---|
+| Logs | `docker compose logs -f app` |
+| New admin / reset password | `docker compose run --rm tools npm run create-admin -- you@example.com 'new-password'` |
+| Back up the database | `docker compose exec mongo mongodump --archive --gzip > backup-$(date +%F).gz` |
+| Back up the images | `docker run --rm -v arafat_uploads:/u -v "$PWD":/b alpine tar czf /b/uploads-$(date +%F).tgz -C /u .` |
+
+Data lives in Docker volumes (`mongo-data`, `uploads`), so rebuilding or restarting never loses content.
 
 ## Author
 
-Designed and developed by **Abdellah Sheikh** — [abdellahsheikh.dev](https://abdellahsheikh.dev) · [LinkedIn](https://www.linkedin.com/in/abdellahsheikh)
+Designed and developed by **Abdellah Sheikh**: [abdellahsheikh.dev](https://abdellahsheikh.dev) · [LinkedIn](https://www.linkedin.com/in/abdellahsheikh)

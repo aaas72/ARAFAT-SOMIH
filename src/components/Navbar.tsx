@@ -1,165 +1,154 @@
-import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useLanguage } from '../context/LanguageContext';
+'use client';
 
-const Navbar: React.FC = () => {
-  const [isVisible, setIsVisible] = useState(true);
-  const [isAtTop, setIsAtTop] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { locale, setLocale, t } = useLanguage();
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { Languages, Menu, X } from 'lucide-react';
+import { otherLocale, type Locale } from '@/lib/i18n';
+import type { Dictionary } from '@/dictionaries';
 
-  const navItems = t.common.nav;
+interface Props {
+  locale: Locale;
+  brand: string;
+  nav: Dictionary['nav'];
+  switchLabel: string;
+  menuLabels: Dictionary['menu'];
+}
 
-  const toggleLanguage = () => {
-    setLocale(locale === 'en' ? 'ar' : 'en');
+export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: Props) {
+  const pathname = usePathname() || `/${locale}`;
+  const [hidden, setHidden] = useState(false);
+  const [atTop, setAtTop] = useState(true);
+  const [open, setOpen] = useState(false);
+  const lastY = useRef(0);
+
+  const items = [
+    { href: `/${locale}`, label: nav.home },
+    { href: `/${locale}/work`, label: nav.work },
+    { href: `/${locale}/awards`, label: nav.awards },
+    { href: `/${locale}/about`, label: nav.about },
+  ];
+  const isActive = (href: string) =>
+    href === `/${locale}` ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
+
+  const target = otherLocale(locale);
+  const switchHref = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${target}`);
+  const rememberLocale = () => {
+    document.cookie = `NEXT_LOCALE=${target}; path=/; max-age=31536000; samesite=lax`;
   };
 
   useEffect(() => {
-    const controlNavbar = () => {
-      const currentScrollY = window.scrollY;
-      if (currentScrollY < 50) {
-        setIsAtTop(true);
-        setIsVisible(true);
-      } else {
-        setIsAtTop(false);
-        if (currentScrollY > lastScrollY) {
-          setIsVisible(false); // Scrolling down
-        } else {
-          setIsVisible(true); // Scrolling up
-        }
-      }
-
-      setLastScrollY(currentScrollY);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setAtTop(y < 50);
+      setHidden(y >= 50 && y > lastY.current);
+      lastY.current = y;
     };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    window.addEventListener('scroll', controlNavbar);
-    return () => window.removeEventListener('scroll', controlNavbar);
-  }, [lastScrollY]);
-
-  // Lock body scroll when menu is open
   useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isMobileMenuOpen]);
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
+
+  const solid = !atTop || open;
 
   return (
     <>
-      <motion.nav
-        initial={{ y: 0 }}
-        animate={{ y: isVisible ? 0 : -100 }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
-        className={`fixed top-0 w-full z-50 transition-colors duration-500 ${isAtTop && !isMobileMenuOpen
-          ? 'bg-transparent border-transparent'
-          : 'bg-black/80 backdrop-blur-xl border-b border-white/5 shadow-2xl'
-          }`}
+      <header
+        className={`fixed top-0 z-50 w-full transition-[transform,background-color,border-color] duration-300 ${
+          hidden && !open ? '-translate-y-full' : 'translate-y-0'
+        } ${solid ? 'border-b border-white/5 bg-black/80 shadow-2xl backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
       >
-        <div className="container mx-auto flex justify-between items-center py-5 px-6 md:px-12 lg:px-20 xl:px-32">
-          <Link to="/" className="text-xl lg:text-2xl font-black text-white italic tracking-tighter hover:text-lime-400 transition-colors">
-            {t.common.footer.branding}
+        <nav className="container mx-auto flex items-center justify-between px-6 py-5 md:px-12 lg:px-20 xl:px-32">
+          <Link
+            href={`/${locale}`}
+            className="font-display text-xl font-black tracking-tighter text-white italic transition-colors hover:text-primary-container lg:text-2xl"
+          >
+            {brand}
           </Link>
 
-          <div className="hidden lg:flex gap-10">
-            {navItems.map((item: { name: string; path: string }) => (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                className={({ isActive }) =>
-                  `font-epilogue font-black uppercase tracking-tighter text-sm transition-all duration-300 relative group ${isActive ? 'text-lime-400' : 'text-white/80 hover:text-lime-400'
-                  }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {item.name}
-                    {(isActive) && (
-                      <motion.div
-                        layoutId="nav-underline"
-                        className="absolute -bottom-1 left-0 w-full h-[2px] bg-lime-400"
-                      />
-                    )}
-                  </>
-                )}
-              </NavLink>
+          <ul className="hidden gap-10 lg:flex">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  className={`font-display relative text-sm font-black tracking-tighter uppercase transition-colors duration-300 ${
+                    isActive(item.href) ? 'text-primary-container' : 'text-white/80 hover:text-primary-container'
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute -bottom-1 start-0 h-0.5 bg-primary-container transition-all duration-300 ${
+                      isActive(item.href) ? 'w-full' : 'w-0'
+                    }`}
+                  />
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
 
           <div className="flex items-center gap-6">
-            {/* Language Switcher */}
-            <button 
-              onClick={toggleLanguage}
-              className="px-6 py-3 border border-white/10 text-[12px] font-black text-white uppercase hover:bg-white hover:text-black transition-all active:scale-95 whitespace-nowrap"
+            <Link
+              href={switchHref}
+              hrefLang={target}
+              lang={target}
+              onClick={rememberLocale}
+              className="border border-white/10 px-6 py-3 text-xs font-black whitespace-nowrap text-white uppercase transition-all hover:bg-white hover:text-black active:scale-95"
             >
-              {locale === 'en' ? 'العربية' : 'English'}
-            </button>
-
-            {/* Mobile Menu Toggle */}
-            <button 
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="lg:hidden text-white hover:text-lime-400 transition-colors duration-300 active:scale-90 z-[60]"
+              {switchLabel}
+            </Link>
+            <button
+              type="button"
+              onClick={() => setOpen((v) => !v)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? menuLabels.close : menuLabels.open}
+              className="relative z-[60] text-white transition-colors hover:text-primary-container active:scale-90 lg:hidden"
             >
-              <span className="material-symbols-outlined text-3xl">
-                {isMobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              {open ? <X size={30} /> : <Menu size={30} />}
             </button>
           </div>
-        </div>
-      </motion.nav>
+        </nav>
+      </header>
 
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-2xl flex flex-col items-center justify-center gap-12 p-10 lg:hidden"
+      <div
+        id="mobile-menu"
+        hidden={!open}
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-12 bg-black/95 p-10 backdrop-blur-2xl lg:hidden"
+      >
+        {items.map((item, i) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={() => setOpen(false)}
+            style={{ animationDelay: `${i * 80}ms` }}
+            className={`font-display animate-fade-up text-5xl font-black tracking-tighter uppercase transition-colors ${
+              isActive(item.href) ? 'text-primary-container' : 'text-white hover:text-primary-container'
+            }`}
           >
-            {navItems.map((item: { name: string; path: string }, idx: number) => (
-              <NavLink
-                key={item.name}
-                to={item.path}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `font-epilogue text-5xl font-black uppercase tracking-tighter transition-all duration-300 ${
-                    isActive ? 'text-lime-400' : 'text-white hover:text-lime-400'
-                  }`
-                }
-              >
-                <motion.span
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 * idx }}
-                >
-                  {item.name}
-                </motion.span>
-              </NavLink>
-            ))}
-
-            <motion.button 
-              onClick={() => {
-                toggleLanguage();
-                setIsMobileMenuOpen(false);
-              }}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex items-center gap-2 text-white/40 hover:text-lime-400 transition-colors mt-8"
-            >
-              <span className="material-symbols-outlined">language</span>
-              <span className="font-bold text-xs tracking-widest uppercase">
-                {locale === 'en' ? 'Arabic' : 'English'}
-              </span>
-            </motion.button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {item.label}
+          </Link>
+        ))}
+        <Link
+          href={switchHref}
+          hrefLang={target}
+          onClick={() => {
+            rememberLocale();
+            setOpen(false);
+          }}
+          className="mt-8 flex items-center gap-2 text-white/40 transition-colors hover:text-primary-container"
+        >
+          <Languages size={20} />
+          <span className="text-xs font-bold tracking-widest uppercase">{switchLabel}</span>
+        </Link>
+      </div>
     </>
   );
-};
-
-export default Navbar;
+}
