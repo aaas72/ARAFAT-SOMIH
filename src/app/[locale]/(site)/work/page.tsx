@@ -54,7 +54,7 @@ export default async function WorkPage() {
                     className="h-auto w-full object-cover transition-transform duration-700 ease-out lg:group-hover:scale-105"
                   />
                   <span className="pointer-events-none absolute inset-0 border border-fg/10 transition-colors duration-300 lg:group-hover:border-primary-container" />
-                  <span className="absolute end-4 bottom-4 bg-background/90 px-4 py-2 text-[11px] font-black tracking-widest text-fg uppercase transition-opacity lg:end-6 lg:bottom-6 lg:px-6 lg:py-3 lg:text-body-md lg:opacity-0 lg:group-hover:opacity-100">
+                  <span className="absolute end-4 bottom-4 max-w-[calc(100%-2rem)] truncate bg-background/90 px-4 py-2 text-[11px] font-black tracking-widest text-fg uppercase transition-opacity lg:end-6 lg:bottom-6 lg:max-w-[calc(100%-3rem)] lg:px-6 lg:py-3 lg:text-body-md lg:opacity-0 lg:group-hover:opacity-100">
                     {photo.title[locale]}
                   </span>
                 </Link>
