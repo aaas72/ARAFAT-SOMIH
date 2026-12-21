@@ -4,7 +4,7 @@ import { Fragment } from 'react';
  * Renders editable text: {word} becomes a highlighted span, a new line becomes <br>.
  * Text is never injected as HTML.
  */
-export default function RichText({ text, highlightClass = 'text-accent' }: { text: string; highlightClass?: string }) {
+export default function RichText({ text, highlightClass = 'text-highlight' }: { text: string; highlightClass?: string }) {
   return text.split(/(\{[^}]*\})/g).map((part, i) => {
     if (part.startsWith('{') && part.endsWith('}')) {
       return (

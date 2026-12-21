@@ -50,7 +50,7 @@ export default async function HomePage() {
             <h1 className="font-display animate-fade-down m-0 p-0 text-[15vw] leading-[0.9] font-black tracking-tighter text-fg uppercase mix-blend-difference light:mix-blend-normal select-none [animation-delay:200ms] md:text-[12vw] lg:text-8xl lg:leading-[0.8]">
               {home.text('hero_title')}
               <br />
-              <span className="animate-fade-in text-accent [animation-delay:1s]">{home.text('hero_highlight')}</span>
+              <span className="animate-fade-in text-highlight [animation-delay:1s]">{home.text('hero_highlight')}</span>
               <br />
               {home.text('hero_suffix')}
             </h1>

@@ -31,7 +31,7 @@ const gear: { key: 'arsenal_1' | 'arsenal_2' | 'arsenal_3' | 'arsenal_4'; icon: 
 ];
 
 const bigLink =
-  'font-display block max-w-full text-4xl leading-[0.85] font-black tracking-tighter break-words text-secondary-fixed uppercase transition-all hover:text-accent lg:text-[80px] ltr:hover:translate-x-4 rtl:hover:-translate-x-4';
+  'font-display block max-w-full text-4xl leading-[0.85] font-black tracking-tighter break-words text-secondary-fixed uppercase transition-all hover:text-highlight lg:text-[80px] ltr:hover:translate-x-4 rtl:hover:-translate-x-4';
 
 export default async function AboutPage() {
   const locale = await getLocale();
