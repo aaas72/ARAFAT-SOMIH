@@ -80,12 +80,6 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div aria-hidden className="absolute end-12 top-32 z-20 hidden flex-col items-end text-end font-mono text-[10px] tracking-[0.5em] text-fg uppercase opacity-20 light:opacity-50 lg:flex">
-          <span>{home.text('meta_lat')}</span>
-          <span>{home.text('meta_lng')}</span>
-          <span>{home.text('meta_location')}</span>
-        </div>
-
         <div aria-hidden className="absolute bottom-0 left-0 z-30 h-0.5 w-full overflow-hidden bg-fg/5">
           <div className="animate-progress h-full w-1/3 bg-primary-container" />
         </div>

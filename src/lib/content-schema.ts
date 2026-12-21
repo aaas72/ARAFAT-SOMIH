@@ -85,9 +85,6 @@ export const contentSchema = {
       hero_suffix: { type: 'text', label: { en: 'Hero title (line 3)', ar: 'العنوان الرئيسي (السطر 3)' }, default: { en: 'GAME', ar: 'اللعبة' } },
       hero_subtext: { type: 'textarea', label: { en: 'Hero subtitle', ar: 'الوصف تحت العنوان' }, default: { en: 'High-Velocity Optics for the {elite} Athlete.', ar: 'دقة بصرية استثنائية تلتقط شغف وروح {النخبة} الرياضية.' } },
       hero_cta: { type: 'text', label: { en: 'Button text', ar: 'نص الزر' }, default: { en: 'EXPLORE THE ARCHIVE', ar: 'استكشف الأرشيف' } },
-      meta_lat: { type: 'text', label: { en: 'Readout: latitude', ar: 'البيانات: خط العرض' }, default: { en: 'LAT: 40.4531° N', ar: 'خط العرض: 40.4531° شمالاً' } },
-      meta_lng: { type: 'text', label: { en: 'Readout: longitude', ar: 'البيانات: خط الطول' }, default: { en: 'LNG: 3.6883° W', ar: 'خط الطول: 3.6883° غرباً' } },
-      meta_location: { type: 'text', label: { en: 'Readout: location', ar: 'البيانات: الموقع' }, default: { en: 'BERNABÉU // MADRID', ar: 'برنابيو // مدريد' } },
       meta_title: seoTitle('Arafat Somih — Cinematic Football Photographer', 'عرفات سميح — مصور كرة قدم سينمائي'),
       meta_desc: seoDesc(
         'Professional sports photography capturing the high-velocity drama and cinematic moments of world football.',
