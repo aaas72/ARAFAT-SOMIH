@@ -10,7 +10,7 @@ import { contentSchema, isContentPage } from '@/lib/content-schema';
 import { tags } from '@/lib/data';
 import { getDb } from '@/lib/db';
 import { isLocale } from '@/lib/i18n';
-import { deleteImage, imageFromForm } from '@/lib/media';
+import { deleteImage, imageFromForm, videoFromForm } from '@/lib/media';
 import { verifyPassword } from '@/lib/password';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { slugify } from '@/lib/slug';
@@ -201,8 +201,21 @@ export async function saveContent(page: string, formData: FormData): Promise<Act
           unset[path] = '';
           if (old) oldImages.push(old);
         }
+      } else if (def.type === 'video') {
+        const video = await videoFromForm(formData.get(key), def.format);
+        const old = current[key] as Media | undefined;
+        if (video) {
+          set[path] = video;
+          if (old) oldImages.push(old);
+        } else if (formData.get(`${key}.remove`) === 'on') {
+          unset[path] = '';
+          if (old) oldImages.push(old);
+        }
       } else {
         const value = str(formData, key, 500);
+        if (def.type === 'number' && value && !(Number.isFinite(Number(value)) && Number(value) >= 0)) {
+          throw new Error(`${def.label.en}: must be a number`);
+        }
         if (def.type === 'url' && value && !/^https?:\/\//i.test(value)) throw new Error(`${def.label.en}: must start with https://`);
         if (def.type === 'email' && value && !z.email().safeParse(value).success) throw new Error(`${def.label.en}: invalid email`);
         set[path] = value;

@@ -51,7 +51,7 @@ export default function Dashboard({ locale, t, email, photos, awards, content, m
   return (
     <main id="main" className="min-h-screen bg-ink px-4 pt-24 pb-20 text-fg md:px-10 lg:px-20">
       <div className="mx-auto max-w-7xl">
-        <header className="mb-10 flex flex-col items-center justify-between gap-6 border-s-4 border-primary-container ps-4 md:mb-16 md:flex-row md:border-s-8 md:ps-8">
+        <header className="mb-10 flex flex-col items-center justify-between gap-6 md:mb-16 md:flex-row">
           <h1 className="font-display text-3xl leading-none font-black tracking-tight uppercase md:text-6xl">
             {t.header.title} <span className="text-accent">{t.header.subtitle}</span>
           </h1>

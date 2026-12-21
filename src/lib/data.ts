@@ -4,7 +4,7 @@ import type { Document, WithId } from 'mongodb';
 import { readDb } from './db';
 import { contentSchema, type ContentPage, type FieldKey } from './content-schema';
 import type { Locale } from './i18n';
-import type { Award, Media, Photo } from './types';
+import type { Award, Media, Photo, VideoMedia } from './types';
 
 /** Cache tags; admin mutations call updateTag() with these. */
 export const tags = {
@@ -86,6 +86,7 @@ export interface PageContent<P extends ContentPage> {
   /** Text in the requested language, falling back to the schema default. */
   text(key: FieldKey<P>): string;
   image(key: FieldKey<P>): Media | null;
+  video(key: FieldKey<P>): VideoMedia | null;
 }
 
 export function resolveContent<P extends ContentPage>(page: P, values: RawValues, locale: Locale): PageContent<P> {
@@ -94,7 +95,7 @@ export function resolveContent<P extends ContentPage>(page: P, values: RawValues
     text(key) {
       const def = fields[key];
       const value = values[key];
-      if (!def || def.type === 'image') return '';
+      if (!def || def.type === 'image' || def.type === 'video') return '';
       if (def.type === 'text' || def.type === 'textarea') {
         const stored = (value as Record<Locale, string> | undefined)?.[locale];
         return stored?.trim() ? stored : (def.default as Record<Locale, string>)[locale];
@@ -103,6 +104,10 @@ export function resolveContent<P extends ContentPage>(page: P, values: RawValues
     },
     image(key) {
       const value = values[key] as Media | undefined;
+      return value?.src ? value : null;
+    },
+    video(key) {
+      const value = values[key] as VideoMedia | undefined;
       return value?.src ? value : null;
     },
   };

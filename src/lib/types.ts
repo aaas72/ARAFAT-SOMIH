@@ -1,6 +1,12 @@
 import type { Localized } from './i18n';
 
 /** An image stored on the server, with what next/image needs to avoid layout shift. */
+export interface VideoMedia {
+  src: string;
+  type: 'video/mp4' | 'video/webm';
+  size: number;
+}
+
 export interface Media {
   src: string;
   width: number;

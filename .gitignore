@@ -26,3 +26,6 @@ uploads/
 
 # local tooling
 .claude/
+
+# raw photos and renders for the hero intro video
+/intro/

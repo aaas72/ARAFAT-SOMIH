@@ -7,9 +7,11 @@ import type { Localized } from './i18n';
  * - `text` / `textarea`: one value per language.
  *   Wrap a word in {braces} to highlight it; a new line becomes a line break.
  * - `url` / `email` / `phone`: one value for both languages.
+ * - `number`: one number for both languages (stored as text).
  * - `image`: an uploaded image.
+ * - `video`: an uploaded MP4 or WebM file, stored as is (encode it for the web first).
  */
-export type FieldType = 'text' | 'textarea' | 'url' | 'email' | 'phone' | 'image';
+export type FieldType = 'text' | 'textarea' | 'url' | 'email' | 'phone' | 'number' | 'image' | 'video';
 
 interface BaseField {
   label: Localized;
@@ -20,13 +22,17 @@ interface LocalizedField extends BaseField {
   default: Localized;
 }
 interface SharedField extends BaseField {
-  type: 'url' | 'email' | 'phone';
+  type: 'url' | 'email' | 'phone' | 'number';
   default: string;
 }
 interface ImageField extends BaseField {
   type: 'image';
 }
-export type FieldDef = LocalizedField | SharedField | ImageField;
+interface VideoField extends BaseField {
+  type: 'video';
+  format: 'mp4' | 'webm';
+}
+export type FieldDef = LocalizedField | SharedField | ImageField | VideoField;
 
 const seoTitle = (en: string, ar: string): LocalizedField => ({
   type: 'text',
@@ -45,7 +51,35 @@ export const contentSchema = {
   home: {
     label: { en: 'Home', ar: 'الرئيسية' },
     fields: {
-      hero_image: { type: 'image', label: { en: 'Hero background', ar: 'خلفية الواجهة' } },
+      hero_image: {
+        type: 'image',
+        label: { en: 'Hero background', ar: 'خلفية الواجهة' },
+        hint: { en: 'Also shown on phones and while the video loads.', ar: 'تظهر أيضاً على الجوال وأثناء تحميل الفيديو.' },
+      },
+      hero_video: {
+        type: 'video',
+        format: 'mp4',
+        label: { en: 'Hero video (MP4)', ar: 'فيديو الواجهة (MP4)' },
+        hint: {
+          en: 'Plays muted behind the title on laptops and desktops. 16:9, up to 25 MB (about 3 MB is ideal).',
+          ar: 'يعمل بدون صوت خلف العنوان على اللابتوب والشاشات الكبيرة. بنسبة 16:9 وحتى 25 ميغابايت (الأفضل حوالي 3).',
+        },
+      },
+      hero_video_webm: {
+        type: 'video',
+        format: 'webm',
+        label: { en: 'Hero video (WebM, optional)', ar: 'فيديو الواجهة (WebM، اختياري)' },
+        hint: { en: 'Same video in WebM, used only by browsers that cannot play the MP4.', ar: 'نفس الفيديو بصيغة WebM، تستخدمه فقط المتصفحات التي لا تشغّل MP4.' },
+      },
+      hero_video_loop: {
+        type: 'number',
+        label: { en: 'Repeat video from (seconds)', ar: 'تكرار الفيديو من الثانية' },
+        hint: {
+          en: 'After the first play the video repeats from this second, so an intro plays once. 0 repeats the whole video.',
+          ar: 'بعد العرض الأول يتكرر الفيديو من هذه الثانية، فتُعرض المقدمة مرة واحدة. 0 يكرر الفيديو كاملاً.',
+        },
+        default: '0',
+      },
       hero_title: { type: 'text', label: { en: 'Hero title (line 1)', ar: 'العنوان الرئيسي (السطر 1)' }, default: { en: 'CAPTURING THE', ar: 'تخليد' } },
       hero_highlight: { type: 'text', label: { en: 'Hero title (highlighted line)', ar: 'العنوان الرئيسي (السطر المميز)' }, default: { en: 'BEAUTIFUL', ar: 'جوهر' } },
       hero_suffix: { type: 'text', label: { en: 'Hero title (line 3)', ar: 'العنوان الرئيسي (السطر 3)' }, default: { en: 'GAME', ar: 'اللعبة' } },

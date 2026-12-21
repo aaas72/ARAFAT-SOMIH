@@ -10,6 +10,7 @@ const en = {
   messages: { heading: 'Inbox', empty: 'No messages yet.', markRead: 'Mark as read', markUnread: 'Mark as unread', reply: 'Reply' },
   fields: {
     image: 'Image', selectImage: 'Select image', changeImage: 'Change image', removeImage: 'Remove image',
+    selectVideo: 'Upload a video', replaceVideo: 'Replace video', removeVideo: 'Remove video', noVideo: 'No video uploaded',
     titleAr: 'Title (Arabic)', titleEn: 'Title (English)', categoryAr: 'Category (Arabic)', categoryEn: 'Category (English)',
     descAr: 'Description (Arabic)', descEn: 'Description (English)', camera: 'Camera', lens: 'Lens', aperture: 'Aperture',
     shutter: 'Shutter', iso: 'ISO', order: 'Display order', year: 'Year', arabic: 'Arabic', english: 'English',
@@ -31,6 +32,7 @@ const ar: AdminStrings = {
   messages: { heading: 'صندوق الوارد', empty: 'لا توجد رسائل بعد.', markRead: 'تعليم كمقروءة', markUnread: 'تعليم كغير مقروءة', reply: 'رد' },
   fields: {
     image: 'الصورة', selectImage: 'اختر الصورة', changeImage: 'تغيير الصورة', removeImage: 'حذف الصورة',
+    selectVideo: 'رفع فيديو', replaceVideo: 'استبدال الفيديو', removeVideo: 'حذف الفيديو', noVideo: 'لا يوجد فيديو',
     titleAr: 'العنوان (بالعربي)', titleEn: 'العنوان (بالإنجليزي)', categoryAr: 'التصنيف (بالعربي)', categoryEn: 'التصنيف (بالإنجليزي)',
     descAr: 'الوصف (بالعربي)', descEn: 'الوصف (بالإنجليزي)', camera: 'الكاميرا', lens: 'العدسة', aperture: 'فتحة العدسة',
     shutter: 'سرعة الغالق', iso: 'ISO', order: 'ترتيب العرض', year: 'السنة', arabic: 'بالعربي', english: 'English',

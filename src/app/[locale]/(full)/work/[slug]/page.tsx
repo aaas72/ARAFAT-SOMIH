@@ -87,7 +87,6 @@ async function PhotoDetail({ locale, slug }: { locale: Locale; slug: string }) {
               placeholder={photo.image.blurDataURL ? 'blur' : 'empty'}
               blurDataURL={photo.image.blurDataURL}
               style={{ objectFit: 'contain' }}
-              className="drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
             />
           </div>
         </div>
@@ -106,7 +105,7 @@ async function PhotoDetail({ locale, slug }: { locale: Locale; slug: string }) {
 
         <header className="mb-10">
           <p className="mb-3 text-[10px] font-bold tracking-[0.3em] text-accent uppercase">{photo.category[locale]}</p>
-          <h1 className="font-display animate-fade-up mb-5 border-s-4 border-primary-container ps-5 text-3xl leading-tight tracking-tighter text-fg uppercase lg:text-4xl">
+          <h1 className="font-display animate-fade-up mb-5 text-3xl leading-tight tracking-tighter text-fg uppercase lg:text-4xl">
             {title}
           </h1>
           {photo.description[locale] && <p className="text-sm leading-relaxed text-muted opacity-80 lg:text-body-md">{photo.description[locale]}</p>}

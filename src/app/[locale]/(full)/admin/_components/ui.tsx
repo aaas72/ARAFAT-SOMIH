@@ -100,8 +100,7 @@ export function Panel({ title, action, children }: { title: string; action?: Rea
   return (
     <section className="flex flex-col gap-8">
       <div className="flex items-center justify-between gap-4 border border-fg/5 bg-panel p-6">
-        <h2 className="flex items-center gap-4 text-xl font-black uppercase md:text-2xl">
-          <span className="h-6 w-2 bg-primary-container" />
+        <h2 className="text-xl font-black uppercase md:text-2xl">
           {title}
         </h2>
         {action}

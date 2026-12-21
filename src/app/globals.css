@@ -156,7 +156,8 @@
 [lang='ar'] :is(h1, .font-display) {
   font-family: var(--font-arabic-display);
   letter-spacing: normal;
-  line-height: 1.15;
+  /* Arabic descenders (ج ع ي) are deep: anything tighter makes stacked lines touch */
+  line-height: 1.4;
 }
 [lang='ar'] :is(h2, h3) {
   font-family: var(--font-arabic);

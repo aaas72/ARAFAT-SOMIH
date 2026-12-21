@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import HeroVideo from '@/components/HeroVideo';
 import RichText from '@/components/RichText';
 import { getContent } from '@/lib/data';
 import { getLocale } from '@/lib/locale';
@@ -24,23 +25,30 @@ export default async function HomePage() {
   const locale = await getLocale();
   const home = await getContent('home', locale);
   const hero = home.image('hero_image');
+  // MP4 first: H.264 decodes everywhere, while some GPUs fail on VP9 and a decode error
+  // does not fall through to the next <source>. WebM is the fallback.
+  const videos = [home.video('hero_video'), home.video('hero_video_webm')].filter((v) => v !== null);
+  const loopFrom = Number(home.text('hero_video_loop')) || 0;
   const isRTL = locale === 'ar';
 
   return (
     <main id="main" className="grow">
       <section className="relative h-svh min-h-[560px] w-full overflow-hidden bg-ink">
-        {hero && (
+        {(hero || videos.length > 0) && (
           <div className="animate-hero-zoom absolute inset-0 z-0">
-            <Image
-              src={hero.src}
-              alt=""
-              fill
-              preload
-              sizes="100vw"
-              placeholder={hero.blurDataURL ? 'blur' : 'empty'}
-              blurDataURL={hero.blurDataURL}
-              className="object-cover object-center mix-blend-luminosity"
-            />
+            {hero && (
+              <Image
+                src={hero.src}
+                alt=""
+                fill
+                preload
+                sizes="100vw"
+                placeholder={hero.blurDataURL ? 'blur' : 'empty'}
+                blurDataURL={hero.blurDataURL}
+                className="object-cover object-center mix-blend-luminosity"
+              />
+            )}
+            <HeroVideo sources={videos} loopFrom={loopFrom} className="mix-blend-luminosity" />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent" />
           </div>
         )}

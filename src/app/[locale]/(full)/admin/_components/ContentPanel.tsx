@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react';
 import { saveContent } from '@/actions/admin';
 import { contentPages, contentSchema, type ContentPage, type FieldDef } from '@/lib/content-schema';
 import type { Locale, Localized } from '@/lib/i18n';
-import type { Media } from '@/lib/types';
+import type { Media, VideoMedia } from '@/lib/types';
 import type { AdminStrings } from '../strings';
 import type { Notify } from './Dashboard';
 import { Field, ImagePicker, labelClass, Panel, primaryButton } from './ui';
@@ -77,6 +77,40 @@ function ContentField({ name, def, value, locale, t }: { name: string; def: Fiel
             <input type="checkbox" name={`${name}.remove`} /> {t.fields.removeImage}
           </label>
         )}
+        {hint && <p className="text-[10px] text-faint">{hint}</p>}
+      </div>
+    );
+  }
+
+  if (def.type === 'video') {
+    const video = (value as VideoMedia | undefined)?.src ? (value as VideoMedia) : null;
+    return (
+      <div className="flex flex-col gap-3">
+        <span className={labelClass}>{label}</span>
+        <div className="flex max-w-sm flex-col gap-3">
+          {video ? (
+            <video src={video.src} controls muted playsInline preload="metadata" className="aspect-video w-full border border-fg/10 bg-ink" />
+          ) : (
+            <p className="flex aspect-video w-full items-center justify-center border-2 border-dashed border-fg/10 bg-ink text-[10px] font-bold text-subtle">
+              {t.fields.noVideo}
+            </p>
+          )}
+          <label className={`${labelClass} flex flex-col gap-2`}>
+            {video ? t.fields.replaceVideo : t.fields.selectVideo}
+            <input
+              type="file"
+              name={name}
+              accept={def.format === 'mp4' ? 'video/mp4' : 'video/webm'}
+              className="text-xs text-muted file:me-3 file:cursor-pointer file:border-0 file:bg-primary-container file:px-4 file:py-2 file:text-[10px] file:font-black file:text-black"
+            />
+          </label>
+          {video && (
+            <label className={`${labelClass} flex items-center gap-2`}>
+              <input type="checkbox" name={`${name}.remove`} /> {t.fields.removeVideo}
+            </label>
+          )}
+        </div>
+        {hint && <p className="text-[10px] text-faint">{hint}</p>}
       </div>
     );
   }
@@ -100,6 +134,7 @@ function ContentField({ name, def, value, locale, t }: { name: string; def: Fiel
       type={def.type === 'phone' ? 'tel' : def.type}
       defaultValue={typeof value === 'string' ? value : String(def.default)}
       placeholder={def.type === 'url' ? 'https://' : undefined}
+      {...(def.type === 'number' && { min: 0, step: 0.1, inputMode: 'decimal' as const })}
       dir="ltr"
       hint={hint}
     />

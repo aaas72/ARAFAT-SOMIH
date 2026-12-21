@@ -12,13 +12,14 @@ import { siteName, siteUrl } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
-  const about = await getContent('about', locale);
+  const [about, home] = await Promise.all([getContent('about', locale), getContent('home', locale)]);
   return pageMetadata({
     locale,
     path: '/about',
     title: plain(about.text('meta_title')),
     description: plain(about.text('meta_desc')),
-    image: about.image('profile_image'),
+    // Until a portrait is uploaded, share previews use the home hero image.
+    image: about.image('profile_image') ?? home.image('hero_image'),
     type: 'profile',
   });
 }

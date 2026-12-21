@@ -81,16 +81,11 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels, th
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className={`font-display relative text-sm font-black tracking-tighter uppercase transition-colors duration-300 ${
+                  className={`font-display text-sm font-black tracking-tighter uppercase transition-colors duration-300 ${
                     isActive(item.href) ? 'text-accent' : 'text-fg/80 hover:text-accent'
                   }`}
                 >
                   {item.label}
-                  <span
-                    className={`absolute -bottom-1 start-0 h-0.5 bg-primary-container transition-all duration-300 ${
-                      isActive(item.href) ? 'w-full' : 'w-0'
-                    }`}
-                  />
                 </Link>
               </li>
             ))}
