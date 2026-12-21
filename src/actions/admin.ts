@@ -24,6 +24,12 @@ const objectId = (id: string) => {
   if (!ObjectId.isValid(id)) throw new Error('Invalid id');
   return new ObjectId(id);
 };
+/** Uploads are heavy for a small server: cap them per address even for the admin. */
+async function limitUploads() {
+  if (!rateLimit(`upload:${clientIp(await headers())}`, 60, 10 * 60 * 1000)) {
+    throw new Error('Too many uploads. Try again in a few minutes.');
+  }
+}
 const fail = (error: unknown): ActionResult => ({ ok: false, error: error instanceof Error ? error.message : 'Error' });
 
 /* ───────────── Auth ───────────── */
@@ -74,6 +80,7 @@ async function uniqueSlug(base: string) {
 export async function savePhoto(formData: FormData): Promise<ActionResult> {
   try {
     await requireAdmin();
+    await limitUploads();
     const data = photoSchema.parse({
       title: { ar: str(formData, 'title.ar'), en: str(formData, 'title.en') },
       category: { ar: str(formData, 'category.ar'), en: str(formData, 'category.en') },
@@ -135,6 +142,7 @@ const awardSchema = z.object({
 export async function saveAward(formData: FormData): Promise<ActionResult> {
   try {
     await requireAdmin();
+    await limitUploads();
     const data = awardSchema.parse({
       year: str(formData, 'year'),
       title: { ar: str(formData, 'title.ar'), en: str(formData, 'title.en') },
@@ -179,6 +187,7 @@ export async function deleteAward(id: string): Promise<ActionResult> {
 export async function saveContent(page: string, formData: FormData): Promise<ActionResult> {
   try {
     await requireAdmin();
+    await limitUploads();
     if (!isContentPage(page)) throw new Error('Unknown page');
 
     const content = (await getDb()).collection('content');

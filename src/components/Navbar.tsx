@@ -65,7 +65,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels, th
       <header
         className={`fixed top-0 z-50 w-full transition-[transform,background-color,border-color] duration-300 ${
           hidden && !open ? '-translate-y-full' : 'translate-y-0'
-        } ${solid ? 'border-b border-fg/5 bg-background/80 shadow-2xl backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
+        } ${solid ? 'border-b border-fg/5 bg-background/80 shadow-2xl backdrop-blur-xl' : 'border-b border-transparent bg-background/20 backdrop-blur-md'}`}
       >
         <nav className="container mx-auto flex items-center justify-between px-6 py-5 md:px-12 lg:px-20 xl:px-32">
           <Link

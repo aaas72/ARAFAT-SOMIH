@@ -3,9 +3,9 @@ import { timingSafeEqual } from 'node:crypto';
 import { tags } from '@/lib/data';
 
 /**
- * Refreshes every cached page. Called by deploy.sh after the container starts
- * (pages may have been prerendered without a database) and usable after
- * editing the database by hand:  curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" .../api/revalidate
+ * Refreshes every cached page. Called by the server itself after it starts (pages
+ * are prerendered without a database, see lib/startup.ts) and usable after editing
+ * the database by hand:  curl -X POST -H "Authorization: Bearer $REVALIDATE_SECRET" .../api/revalidate
  */
 export async function POST(request: Request) {
   const secret = process.env.REVALIDATE_SECRET;

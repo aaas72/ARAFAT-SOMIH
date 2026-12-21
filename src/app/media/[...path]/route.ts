@@ -32,8 +32,7 @@ function parseRange(header: string | null, size: number): { start: number; end: 
 /**
  * Serves uploaded media from UPLOAD_DIR. File names are unique per upload, so they
  * are cached forever. Range requests are supported, which Safari needs to play video.
- * In production Caddy serves /media directly; this route is the fallback and the
- * source for next/image optimisation.
+ * It is also the source next/image optimises from.
  */
 export async function GET(request: Request, { params }: RouteContext<'/media/[...path]'>) {
   const { path } = await params;

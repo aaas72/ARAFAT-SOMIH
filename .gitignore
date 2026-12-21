@@ -1,19 +1,19 @@
 # dependencies
-node_modules
+/node_modules/
 
 # next.js
-.next/
-out/
+/.next/
+/out/
 next-env.d.ts
 *.tsbuildinfo
 
-# uploaded media (lives on the server volume)
-uploads/
+# uploaded media (lives in the server's data folder)
+/uploads/
 
 # logs
 *.log
 
-# env
+# env: never commit real values
 .env
 .env.*
 !.env.example
@@ -25,7 +25,7 @@ uploads/
 .DS_Store
 
 # local tooling
-.claude/
+/.claude/
 
 # raw photos and renders for the hero intro video
 /intro/

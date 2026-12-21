@@ -2,7 +2,8 @@ import 'server-only';
 import { MongoClient, type Db } from 'mongodb';
 
 const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
-const dbName = process.env.MONGODB_DB || 'arafat';
+/** MONGODB_DB, else the database named in the URI (mongodb://host:27017/<name>), else "arafat". */
+const dbName = process.env.MONGODB_DB || uri.replace(/^mongodb(\+srv)?:\/\/[^/]*\/?/, '').split('?')[0] || 'arafat';
 
 const isBuild = process.env.NEXT_PHASE === 'phase-production-build';
 
@@ -61,5 +62,18 @@ export async function readDb<T>(read: (db: Db) => Promise<T>, fallback: T): Prom
     }
     cache.buildOffline = true;
     return fallback;
+  }
+}
+
+/** Round trip to MongoDB for the health check; rejects after `timeoutMs`. */
+export async function pingDb(timeoutMs: number) {
+  let timer: NodeJS.Timeout | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error('MongoDB ping timed out')), timeoutMs);
+  });
+  try {
+    await Promise.race([getDb().then((db) => db.command({ ping: 1 })), timeout]);
+  } finally {
+    clearTimeout(timer);
   }
 }
