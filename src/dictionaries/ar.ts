@@ -6,6 +6,7 @@ const ar: Dictionary = {
   nav: { home: 'الرئيسية', work: 'الأرشيف البصري', awards: 'التكريمات', about: 'عن المصور' },
   switchLanguage: 'English',
   menu: { open: 'فتح القائمة', close: 'إغلاق القائمة' },
+  theme: 'تبديل الوضع النهاري / الليلي',
   skipToContent: 'انتقل إلى المحتوى',
   footer: { rights: 'جميع الحقوق محفوظة', credit: 'بواسطة عبداللاه شيخ' },
   work: {

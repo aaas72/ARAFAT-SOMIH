@@ -6,14 +6,14 @@ import { sendMessage, type ContactState } from '@/actions/contact';
 import type { Dictionary } from '@/dictionaries';
 
 const fieldClass =
-  'w-full rounded-none border-0 border-b border-white/20 bg-transparent px-0 py-4 text-body-lg text-primary placeholder:text-on-tertiary-container focus:border-primary-container focus:ring-0 focus:outline-none transition-colors';
+  'w-full rounded-none border-0 border-b border-fg/20 bg-transparent px-0 py-4 text-body-lg text-primary placeholder:text-on-tertiary-container focus:border-primary-container focus:ring-0 focus:outline-none transition-colors';
 const labelClass = 'mb-2 block text-label-caps font-bold tracking-widest text-secondary uppercase';
 
 export default function ContactForm({ t }: { t: Dictionary['about']['form'] }) {
   const [state, action, pending] = useActionState<ContactState, FormData>(sendMessage, { status: 'idle' });
 
   if (state.status === 'success') {
-    return <p role="status" className="py-16 text-center text-lg font-bold text-primary-container">{t.success}</p>;
+    return <p role="status" className="py-16 text-center text-lg font-bold text-accent">{t.success}</p>;
   }
 
   return (
@@ -35,7 +35,7 @@ export default function ContactForm({ t }: { t: Dictionary['about']['form'] }) {
         <input id="website" name="website" tabIndex={-1} autoComplete="off" />
       </div>
       {(state.status === 'error' || state.status === 'rate-limited') && (
-        <p role="alert" className="text-sm text-red-400">{state.status === 'error' ? t.error : t.rateLimited}</p>
+        <p role="alert" className="text-sm text-red-400 light:text-red-700">{state.status === 'error' ? t.error : t.rateLimited}</p>
       )}
       <button
         type="submit"

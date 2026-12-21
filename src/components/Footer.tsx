@@ -11,7 +11,7 @@ async function currentYear() {
 }
 
 const linkClass =
-  'font-display text-[10px] font-bold tracking-widest text-neutral-500 uppercase transition-colors hover:text-primary-container';
+  'font-display text-[10px] font-bold tracking-widest text-subtle uppercase transition-colors hover:text-accent';
 
 export default async function Footer({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -20,12 +20,12 @@ export default async function Footer({ locale }: { locale: Locale }) {
   const facebook = common.text('social_facebook');
 
   return (
-    <footer className="w-full border-t border-white/10 bg-ink px-6 py-12 md:px-12 lg:px-20 lg:py-16 xl:px-32">
+    <footer className="w-full border-t border-fg/10 bg-ink px-6 py-12 md:px-12 lg:px-20 lg:py-16 xl:px-32">
       <div className="container mx-auto flex flex-col items-center justify-between gap-10 lg:flex-row lg:gap-8">
         <div className="flex max-w-sm flex-col gap-4 text-center lg:text-start">
-          <p className="font-display text-xl font-black tracking-tighter text-white italic select-none lg:text-lg">{dict.brand}</p>
+          <p className="font-display text-xl font-black tracking-tighter text-fg italic select-none lg:text-lg">{dict.brand}</p>
           {common.text('footer_desc') && (
-            <p className="text-[10px] leading-relaxed font-bold tracking-[0.2em] text-neutral-500 uppercase">{common.text('footer_desc')}</p>
+            <p className="text-[10px] leading-relaxed font-bold tracking-[0.2em] text-subtle uppercase">{common.text('footer_desc')}</p>
           )}
         </div>
 
@@ -38,9 +38,9 @@ export default async function Footer({ locale }: { locale: Locale }) {
           {facebook && <a href={facebook} target="_blank" rel="noopener noreferrer me" className={linkClass}>Facebook</a>}
         </nav>
 
-        <div className="font-display flex flex-col gap-2 text-center text-[10px] font-bold tracking-widest text-neutral-500 uppercase lg:text-end">
+        <div className="font-display flex flex-col gap-2 text-center text-[10px] font-bold tracking-widest text-subtle uppercase lg:text-end">
           <p>© {year} {dict.brand}. {dict.footer.rights}</p>
-          <a href="https://www.linkedin.com/in/abdellahsheikh/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-primary-container">
+          <a href="https://www.linkedin.com/in/abdellahsheikh/" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-accent">
             {dict.footer.credit}
           </a>
         </div>

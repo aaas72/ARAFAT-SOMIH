@@ -71,11 +71,11 @@ export default function PhotosPanel({ locale, t, photos, notify }: Props) {
         />
       )}
 
-      {photos.length === 0 && !editing && <p className="text-gray-500">{t.photos.empty}</p>}
+      {photos.length === 0 && !editing && <p className="text-subtle">{t.photos.empty}</p>}
 
       <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
         {photos.map((photo) => (
-          <li key={photo.id} className="group relative aspect-video overflow-hidden border border-white/5 bg-panel shadow-xl">
+          <li key={photo.id} className="group relative aspect-video overflow-hidden border border-fg/5 bg-panel shadow-xl">
             <Image src={photo.image.src} alt="" fill sizes="300px" className="object-cover opacity-60 transition-opacity duration-500 group-hover:opacity-100" />
             <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-transparent to-transparent p-4 transition-opacity group-hover:opacity-100 lg:opacity-0">
               <div className="flex w-full min-w-0 items-center justify-between gap-2">
@@ -112,7 +112,7 @@ function PhotoForm({ photo, nextOrder, t, notify, onDone }: { photo: Photo | nul
 
   return (
     <form action={submit} className="space-y-6 border border-primary-container/20 bg-panel p-6 shadow-2xl md:p-10">
-      <h3 className="text-lg font-black text-primary-container md:text-xl">{photo ? t.photos.edit : t.photos.create}</h3>
+      <h3 className="text-lg font-black text-accent md:text-xl">{photo ? t.photos.edit : t.photos.create}</h3>
       {photo && <input type="hidden" name="id" value={photo.id} />}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-2 lg:col-span-4">
@@ -126,7 +126,7 @@ function PhotoForm({ photo, nextOrder, t, notify, onDone }: { photo: Photo | nul
               setExif((prev) => ({ ...prev, ...Object.fromEntries(Object.entries(read).filter(([, v]) => v)) }));
             }}
           />
-          <p className="text-[10px] text-gray-600">{f.exifHint}</p>
+          <p className="text-[10px] text-faint">{f.exifHint}</p>
         </div>
         <div className="space-y-6 lg:col-span-8">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

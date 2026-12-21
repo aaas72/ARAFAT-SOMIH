@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Languages, Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 import { otherLocale, type Locale } from '@/lib/i18n';
 import type { Dictionary } from '@/dictionaries';
 
@@ -13,9 +14,10 @@ interface Props {
   nav: Dictionary['nav'];
   switchLabel: string;
   menuLabels: Dictionary['menu'];
+  themeLabel: string;
 }
 
-export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: Props) {
+export default function Navbar({ locale, brand, nav, switchLabel, menuLabels, themeLabel }: Props) {
   const pathname = usePathname() || `/${locale}`;
   const [hidden, setHidden] = useState(false);
   const [atTop, setAtTop] = useState(true);
@@ -63,12 +65,12 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
       <header
         className={`fixed top-0 z-50 w-full transition-[transform,background-color,border-color] duration-300 ${
           hidden && !open ? '-translate-y-full' : 'translate-y-0'
-        } ${solid ? 'border-b border-white/5 bg-black/80 shadow-2xl backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
+        } ${solid ? 'border-b border-fg/5 bg-background/80 shadow-2xl backdrop-blur-xl' : 'border-b border-transparent bg-transparent'}`}
       >
         <nav className="container mx-auto flex items-center justify-between px-6 py-5 md:px-12 lg:px-20 xl:px-32">
           <Link
             href={`/${locale}`}
-            className="font-display text-xl font-black tracking-tighter text-white italic transition-colors hover:text-primary-container lg:text-2xl"
+            className="font-display text-xl font-black tracking-tighter text-fg italic transition-colors hover:text-accent lg:text-2xl"
           >
             {brand}
           </Link>
@@ -80,7 +82,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={`font-display relative text-sm font-black tracking-tighter uppercase transition-colors duration-300 ${
-                    isActive(item.href) ? 'text-primary-container' : 'text-white/80 hover:text-primary-container'
+                    isActive(item.href) ? 'text-accent' : 'text-fg/80 hover:text-accent'
                   }`}
                 >
                   {item.label}
@@ -94,13 +96,14 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
             ))}
           </ul>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-5 md:gap-6">
+            <ThemeToggle label={themeLabel} />
             <Link
               href={switchHref}
               hrefLang={target}
               lang={target}
               onClick={rememberLocale}
-              className="border border-white/10 px-6 py-3 text-xs font-black whitespace-nowrap text-white uppercase transition-all hover:bg-white hover:text-black active:scale-95"
+              className="border border-fg/10 px-6 py-3 text-xs font-black whitespace-nowrap text-fg uppercase transition-all hover:bg-fg hover:text-background active:scale-95"
             >
               {switchLabel}
             </Link>
@@ -110,7 +113,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? menuLabels.close : menuLabels.open}
-              className="relative z-[60] text-white transition-colors hover:text-primary-container active:scale-90 lg:hidden"
+              className="relative z-[60] text-fg transition-colors hover:text-accent active:scale-90 lg:hidden"
             >
               {open ? <X size={30} /> : <Menu size={30} />}
             </button>
@@ -121,7 +124,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-12 bg-black/95 p-10 backdrop-blur-2xl lg:hidden"
+        className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-12 bg-background/95 p-10 backdrop-blur-2xl lg:hidden"
       >
         {items.map((item, i) => (
           <Link
@@ -130,7 +133,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
             onClick={() => setOpen(false)}
             style={{ animationDelay: `${i * 80}ms` }}
             className={`font-display animate-fade-up text-5xl font-black tracking-tighter uppercase transition-colors ${
-              isActive(item.href) ? 'text-primary-container' : 'text-white hover:text-primary-container'
+              isActive(item.href) ? 'text-accent' : 'text-fg hover:text-accent'
             }`}
           >
             {item.label}
@@ -143,7 +146,7 @@ export default function Navbar({ locale, brand, nav, switchLabel, menuLabels }: 
             rememberLocale();
             setOpen(false);
           }}
-          className="mt-8 flex items-center gap-2 text-white/40 transition-colors hover:text-primary-container"
+          className="mt-8 flex items-center gap-2 text-fg/40 transition-colors hover:text-accent"
         >
           <Languages size={20} />
           <span className="text-xs font-bold tracking-widest uppercase">{switchLabel}</span>

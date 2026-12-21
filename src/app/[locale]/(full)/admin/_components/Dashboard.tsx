@@ -49,27 +49,27 @@ export default function Dashboard({ locale, t, email, photos, awards, content, m
   ];
 
   return (
-    <main id="main" className="min-h-screen bg-ink px-4 pt-24 pb-20 text-white md:px-10 lg:px-20">
+    <main id="main" className="min-h-screen bg-ink px-4 pt-24 pb-20 text-fg md:px-10 lg:px-20">
       <div className="mx-auto max-w-7xl">
         <header className="mb-10 flex flex-col items-center justify-between gap-6 border-s-4 border-primary-container ps-4 md:mb-16 md:flex-row md:border-s-8 md:ps-8">
           <h1 className="font-display text-3xl leading-none font-black tracking-tight uppercase md:text-6xl">
-            {t.header.title} <span className="text-primary-container">{t.header.subtitle}</span>
+            {t.header.title} <span className="text-accent">{t.header.subtitle}</span>
           </h1>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="text-xs text-gray-500" dir="ltr">{email}</span>
-            <Link href={`/${locale}`} className="border border-white/10 px-6 py-3 text-xs font-black tracking-widest uppercase hover:bg-white/5">
+            <span className="text-xs text-subtle" dir="ltr">{email}</span>
+            <Link href={`/${locale}`} className="border border-fg/10 px-6 py-3 text-xs font-black tracking-widest uppercase hover:bg-fg hover:text-background/5">
               {t.header.viewSite}
             </Link>
             <form action={logout}>
               <input type="hidden" name="locale" value={locale} />
-              <button className="border border-white/10 px-6 py-3 text-xs font-black tracking-widest uppercase transition-all hover:bg-white hover:text-black">
+              <button className="border border-fg/10 px-6 py-3 text-xs font-black tracking-widest uppercase transition-all hover:bg-fg hover:text-background">
                 {t.header.logout}
               </button>
             </form>
           </div>
         </header>
 
-        <nav role="tablist" className="scrollbar-none sticky top-0 z-40 mb-10 flex gap-2 overflow-x-auto border-b border-white/5 bg-ink/80 pb-2 backdrop-blur-md md:gap-8">
+        <nav role="tablist" className="scrollbar-none sticky top-0 z-40 mb-10 flex gap-2 overflow-x-auto border-b border-fg/5 bg-ink/80 pb-2 backdrop-blur-md md:gap-8">
           {tabs.map(({ id, label, icon: Icon, badge }) => (
             <button
               key={id}
@@ -78,7 +78,7 @@ export default function Dashboard({ locale, t, email, photos, awards, content, m
               aria-selected={tab === id}
               onClick={() => setTab(id)}
               className={`relative flex flex-1 flex-col items-center gap-2 border-b-2 px-4 py-4 transition-all md:flex-none md:flex-row md:gap-4 md:border-b-4 md:px-8 md:py-5 ${
-                tab === id ? 'border-primary-container bg-white/[0.04] text-white' : 'border-transparent text-gray-500 hover:text-white'
+                tab === id ? 'border-primary-container bg-fg/[0.04] text-fg' : 'border-transparent text-subtle hover:text-fg'
               }`}
             >
               <Icon size={22} />

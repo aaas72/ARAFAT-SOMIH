@@ -37,7 +37,7 @@ export default function ContentPanel({ locale, t, content, notify }: Props) {
             type="button"
             onClick={() => setPage(p)}
             className={`px-5 py-3 text-xs font-black tracking-widest uppercase transition-colors ${
-              page === p ? 'bg-primary-container text-black' : 'border border-white/10 text-gray-400 hover:text-white'
+              page === p ? 'bg-primary-container text-black' : 'border border-fg/10 text-muted hover:text-fg'
             }`}
           >
             {contentSchema[p].label[locale]}
@@ -45,14 +45,14 @@ export default function ContentPanel({ locale, t, content, notify }: Props) {
         ))}
       </div>
 
-      <form key={`${page}-${saves}`} action={submit} className="border border-white/5 bg-panel p-6 shadow-2xl md:p-10">
-        <p className="mb-8 text-xs text-gray-500">{t.fields.highlightHint}</p>
+      <form key={`${page}-${saves}`} action={submit} className="border border-fg/5 bg-panel p-6 shadow-2xl md:p-10">
+        <p className="mb-8 text-xs text-subtle">{t.fields.highlightHint}</p>
         <div className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2">
           {Object.entries(contentSchema[page].fields as Record<string, FieldDef>).map(([key, def]) => (
             <ContentField key={key} name={key} def={def} value={values[key]} locale={locale} t={t} />
           ))}
         </div>
-        <div className="mt-12 flex justify-end border-t border-white/10 pt-6">
+        <div className="mt-12 flex justify-end border-t border-fg/10 pt-6">
           <button disabled={pending} className={`${primaryButton} px-10`}>{pending ? t.actions.saving : t.actions.save}</button>
         </div>
       </form>
@@ -86,7 +86,7 @@ function ContentField({ name, def, value, locale, t }: { name: string; def: Fiel
     const multiline = def.type === 'textarea';
     return (
       <fieldset className="flex flex-col gap-4">
-        <legend className="mb-4 text-xs font-black tracking-widest text-primary-container uppercase">{label}</legend>
+        <legend className="mb-4 text-xs font-black tracking-widest text-accent uppercase">{label}</legend>
         <Field label={t.fields.arabic} name={`${name}.ar`} defaultValue={stored.ar || def.default.ar} multiline={multiline} dir="rtl" />
         <Field label={t.fields.english} name={`${name}.en`} defaultValue={stored.en || def.default.en} multiline={multiline} dir="ltr" hint={hint} />
       </fieldset>

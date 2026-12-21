@@ -4,6 +4,7 @@ const en = {
   nav: { home: 'Home', work: 'Work', awards: 'Awards', about: 'About' },
   switchLanguage: 'العربية',
   menu: { open: 'Open menu', close: 'Close menu' },
+  theme: 'Switch light / dark theme',
   skipToContent: 'Skip to content',
   footer: { rights: 'All rights reserved', credit: 'By Abdellah Sheikh' },
   work: {

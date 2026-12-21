@@ -93,11 +93,11 @@ async function PhotoDetail({ locale, slug }: { locale: Locale; slug: string }) {
         </div>
       </section>
 
-      <aside className="order-2 flex w-full flex-col border-s border-white/5 bg-panel-2 p-8 lg:w-1/4 lg:overflow-y-auto lg:p-10">
+      <aside className="order-2 flex w-full flex-col border-s border-fg/5 bg-panel-2 p-8 lg:w-1/4 lg:overflow-y-auto lg:p-10">
         <nav className="mb-12 lg:mb-16">
           <Link
             href={`/${locale}/work`}
-            className="group mt-4 inline-flex items-center gap-3 border border-white/10 bg-white/5 px-6 py-3 text-[10px] font-bold tracking-widest text-white uppercase backdrop-blur-sm transition-all duration-300 hover:border-primary-container hover:text-primary-container lg:mt-16"
+            className="group mt-4 inline-flex items-center gap-3 border border-fg/10 bg-fg/5 px-6 py-3 text-[10px] font-bold tracking-widest text-fg uppercase backdrop-blur-sm transition-all duration-300 hover:border-primary-container hover:text-accent lg:mt-16"
           >
             <ArrowLeft size={14} className="rtl:rotate-180" />
             <span>{t.back}</span>
@@ -105,31 +105,31 @@ async function PhotoDetail({ locale, slug }: { locale: Locale; slug: string }) {
         </nav>
 
         <header className="mb-10">
-          <p className="mb-3 text-[10px] font-bold tracking-[0.3em] text-primary-container uppercase">{photo.category[locale]}</p>
-          <h1 className="font-display animate-fade-up mb-5 border-s-4 border-primary-container ps-5 text-3xl leading-tight tracking-tighter text-white uppercase lg:text-4xl">
+          <p className="mb-3 text-[10px] font-bold tracking-[0.3em] text-accent uppercase">{photo.category[locale]}</p>
+          <h1 className="font-display animate-fade-up mb-5 border-s-4 border-primary-container ps-5 text-3xl leading-tight tracking-tighter text-fg uppercase lg:text-4xl">
             {title}
           </h1>
-          {photo.description[locale] && <p className="text-sm leading-relaxed text-gray-400 opacity-80 lg:text-body-md">{photo.description[locale]}</p>}
+          {photo.description[locale] && <p className="text-sm leading-relaxed text-muted opacity-80 lg:text-body-md">{photo.description[locale]}</p>}
         </header>
 
-        <div className="relative mb-12 h-px w-full bg-white/10">
+        <div className="relative mb-12 h-px w-full bg-fg/10">
           <div className="absolute start-0 top-0 h-px w-12 bg-primary-container" />
         </div>
 
         {exif.length > 0 && (
           <section className="mb-10">
-            <h2 className="mb-6 text-[10px] font-bold tracking-[0.3em] text-gray-600 uppercase">{t.metadataTitle}</h2>
+            <h2 className="mb-6 text-[10px] font-bold tracking-[0.3em] text-faint uppercase">{t.metadataTitle}</h2>
             <dl className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
               {exif.map(({ key, icon: Icon }, i) => (
                 <div
                   key={key}
-                  className={`flex flex-col items-start gap-1.5 border border-white/5 bg-white/[0.02] p-4 transition-colors hover:border-white/20 ${
+                  className={`flex flex-col items-start gap-1.5 border border-fg/5 bg-fg/[0.02] p-4 transition-colors hover:border-fg/20 ${
                     i === exif.length - 1 && exif.length % 2 === 1 ? 'col-span-2 lg:col-span-1 xl:col-span-2' : ''
                   }`}
                 >
-                  <Icon aria-hidden size={18} className="text-primary-container" />
-                  <dt className="text-[9px] font-bold tracking-widest text-gray-500 uppercase">{t.labels[key]}</dt>
-                  <dd className="text-xs font-black text-white uppercase" dir="ltr">{photo.exif[key]}</dd>
+                  <Icon aria-hidden size={18} className="text-accent" />
+                  <dt className="text-[9px] font-bold tracking-widest text-subtle uppercase">{t.labels[key]}</dt>
+                  <dd className="text-xs font-black text-fg uppercase" dir="ltr">{photo.exif[key]}</dd>
                 </div>
               ))}
             </dl>
@@ -185,8 +185,8 @@ function PhotoSkeleton() {
     <main className="flex min-h-screen w-full flex-col bg-background pt-20 lg:flex-row lg:pt-0">
       <div className="h-[50vh] w-full animate-pulse bg-ink lg:h-screen lg:w-3/4" />
       <div className="w-full bg-panel-2 p-8 lg:w-1/4 lg:p-10">
-        <div className="mt-28 h-10 w-3/4 animate-pulse bg-white/5" />
-        <div className="mt-6 h-20 w-full animate-pulse bg-white/5" />
+        <div className="mt-28 h-10 w-3/4 animate-pulse bg-fg/5" />
+        <div className="mt-6 h-20 w-full animate-pulse bg-fg/5" />
       </div>
     </main>
   );

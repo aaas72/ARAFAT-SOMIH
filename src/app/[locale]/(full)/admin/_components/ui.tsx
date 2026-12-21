@@ -6,8 +6,8 @@ import { ImagePlus, Upload } from 'lucide-react';
 import type { Media } from '@/lib/types';
 
 export const inputClass =
-  'w-full border border-white/10 bg-black/50 p-3 text-sm text-white outline-none transition-colors focus:border-primary-container md:p-4';
-export const labelClass = 'text-[10px] font-black tracking-widest text-gray-500 uppercase md:text-xs';
+  'w-full border border-fg/10 bg-ink/50 p-3 text-sm text-fg outline-none transition-colors focus:border-primary-container md:p-4';
+export const labelClass = 'text-[10px] font-black tracking-widest text-subtle uppercase md:text-xs';
 
 interface FieldProps {
   label: string;
@@ -36,7 +36,7 @@ export function Field({ label, name, multiline, hint, onChange, ...rest }: Field
     <div className="flex flex-col gap-1.5 md:gap-2">
       <label htmlFor={id} className={labelClass}>{label}</label>
       {multiline ? <textarea rows={4} {...common} /> : <input {...common} />}
-      {hint && <p className="text-[10px] text-gray-600">{hint}</p>}
+      {hint && <p className="text-[10px] text-faint">{hint}</p>}
     </div>
   );
 }
@@ -60,7 +60,7 @@ export function ImagePicker({ name, current, emptyLabel, changeLabel, aspect = '
     <button
       type="button"
       onClick={() => inputRef.current?.click()}
-      className={`group relative w-full ${aspect} flex items-center justify-center overflow-hidden border-2 border-dashed border-white/10 bg-black transition-colors hover:border-primary-container`}
+      className={`group relative w-full ${aspect} flex items-center justify-center overflow-hidden border-2 border-dashed border-fg/10 bg-ink transition-colors hover:border-primary-container`}
     >
       {preview ? (
         // eslint-disable-next-line @next/next/no-img-element -- local blob preview
@@ -74,7 +74,7 @@ export function ImagePicker({ name, current, emptyLabel, changeLabel, aspect = '
         </span>
       )}
       {(preview || current) && (
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 opacity-0 transition-opacity group-hover:opacity-100">
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100">
           <Upload size={28} />
           <span className="text-[10px] font-bold tracking-widest uppercase">{changeLabel}</span>
         </span>
@@ -99,7 +99,7 @@ export function ImagePicker({ name, current, emptyLabel, changeLabel, aspect = '
 export function Panel({ title, action, children }: { title: string; action?: ReactNode; children?: ReactNode }) {
   return (
     <section className="flex flex-col gap-8">
-      <div className="flex items-center justify-between gap-4 border border-white/5 bg-panel p-6">
+      <div className="flex items-center justify-between gap-4 border border-fg/5 bg-panel p-6">
         <h2 className="flex items-center gap-4 text-xl font-black uppercase md:text-2xl">
           <span className="h-6 w-2 bg-primary-container" />
           {title}
@@ -112,8 +112,8 @@ export function Panel({ title, action, children }: { title: string; action?: Rea
 }
 
 export const primaryButton =
-  'flex items-center justify-center gap-2 bg-primary-container px-6 py-4 text-xs font-black tracking-widest text-black uppercase transition-colors hover:bg-white disabled:opacity-60';
+  'flex items-center justify-center gap-2 bg-primary-container px-6 py-4 text-xs font-black tracking-widest text-black uppercase transition-colors hover:bg-fg hover:text-background disabled:opacity-60';
 export const ghostButton =
-  'flex items-center justify-center gap-2 border border-white/10 px-6 py-4 text-xs font-black tracking-widest uppercase transition-colors hover:bg-white/5';
+  'flex items-center justify-center gap-2 border border-fg/10 px-6 py-4 text-xs font-black tracking-widest uppercase transition-colors hover:bg-fg hover:text-background/5';
 export const iconButton =
   'flex h-9 w-9 items-center justify-center rounded-full transition-transform hover:scale-110';

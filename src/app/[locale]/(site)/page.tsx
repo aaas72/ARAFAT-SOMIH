@@ -47,15 +47,15 @@ export default async function HomePage() {
 
         <div className="absolute inset-0 z-10 px-6 md:px-12 lg:px-20 xl:px-32">
           <div className={`container mx-auto flex h-full flex-col justify-start pb-32 ${isRTL ? 'pt-28 md:pt-32 lg:pt-36' : 'pt-32 md:pt-40 lg:pt-44'}`}>
-            <h1 className="font-display animate-fade-down m-0 p-0 text-[15vw] leading-[0.9] font-black tracking-tighter text-white uppercase mix-blend-difference select-none [animation-delay:200ms] md:text-[12vw] lg:text-8xl lg:leading-[0.8]">
+            <h1 className="font-display animate-fade-down m-0 p-0 text-[15vw] leading-[0.9] font-black tracking-tighter text-fg uppercase mix-blend-difference light:mix-blend-normal select-none [animation-delay:200ms] md:text-[12vw] lg:text-8xl lg:leading-[0.8]">
               {home.text('hero_title')}
               <br />
-              <span className="animate-fade-in text-primary-container [animation-delay:1s]">{home.text('hero_highlight')}</span>
+              <span className="animate-fade-in text-accent [animation-delay:1s]">{home.text('hero_highlight')}</span>
               <br />
               {home.text('hero_suffix')}
             </h1>
-            <p className="animate-fade-down mt-6 max-w-lg text-sm leading-relaxed font-light tracking-[0.2em] text-gray-400 uppercase [animation-delay:400ms] md:mt-8 md:text-lg lg:text-xl lg:tracking-widest">
-              <RichText text={home.text('hero_subtext')} highlightClass="font-bold text-white" />
+            <p className="animate-fade-down mt-6 max-w-lg text-sm leading-relaxed font-light tracking-[0.2em] text-muted uppercase light:font-normal light:text-fg/80 [animation-delay:400ms] md:mt-8 md:text-lg lg:text-xl lg:tracking-widest">
+              <RichText text={home.text('hero_subtext')} highlightClass="font-bold text-fg" />
             </p>
           </div>
         </div>
@@ -72,13 +72,13 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div aria-hidden className="absolute end-12 top-32 z-20 hidden flex-col items-end text-end font-mono text-[10px] tracking-[0.5em] text-white uppercase opacity-20 lg:flex">
+        <div aria-hidden className="absolute end-12 top-32 z-20 hidden flex-col items-end text-end font-mono text-[10px] tracking-[0.5em] text-fg uppercase opacity-20 light:opacity-50 lg:flex">
           <span>{home.text('meta_lat')}</span>
           <span>{home.text('meta_lng')}</span>
           <span>{home.text('meta_location')}</span>
         </div>
 
-        <div aria-hidden className="absolute bottom-0 left-0 z-30 h-0.5 w-full overflow-hidden bg-white/5">
+        <div aria-hidden className="absolute bottom-0 left-0 z-30 h-0.5 w-full overflow-hidden bg-fg/5">
           <div className="animate-progress h-full w-1/3 bg-primary-container" />
         </div>
       </section>

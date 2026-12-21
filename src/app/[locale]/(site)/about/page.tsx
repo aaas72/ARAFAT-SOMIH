@@ -31,7 +31,7 @@ const gear: { key: 'arsenal_1' | 'arsenal_2' | 'arsenal_3' | 'arsenal_4'; icon: 
 ];
 
 const bigLink =
-  'font-display block max-w-full text-4xl leading-[0.85] font-black tracking-tighter break-words text-secondary-fixed uppercase transition-all hover:text-primary-container lg:text-[80px] ltr:hover:translate-x-4 rtl:hover:-translate-x-4';
+  'font-display block max-w-full text-4xl leading-[0.85] font-black tracking-tighter break-words text-secondary-fixed uppercase transition-all hover:text-accent lg:text-[80px] ltr:hover:translate-x-4 rtl:hover:-translate-x-4';
 
 export default async function AboutPage() {
   const locale = await getLocale();
@@ -47,7 +47,7 @@ export default async function AboutPage() {
   return (
     <main id="main" className="grow pt-32 pb-section-gap">
       <section className="relative mx-auto flex max-w-7xl flex-col items-start gap-12 px-gutter py-16 md:flex-row lg:gap-20 lg:py-32">
-        <div className="relative aspect-[4/5] w-full overflow-hidden border border-white/5 bg-panel-2 shadow-2xl md:w-5/12">
+        <div className="relative aspect-[4/5] w-full overflow-hidden border border-fg/5 bg-panel-2 shadow-2xl md:w-5/12">
           {portrait ? (
             <Image
               src={portrait.src}
@@ -61,26 +61,26 @@ export default async function AboutPage() {
             />
           ) : (
             <div className="flex h-full items-center justify-center opacity-20">
-              <Camera size={64} className="text-primary-container" />
+              <Camera size={64} className="text-accent" />
             </div>
           )}
-          <div className="pointer-events-none absolute inset-0 border border-white/20" />
+          <div className="pointer-events-none absolute inset-0 border border-fg/20" />
         </div>
 
-        <div className="relative z-10 flex w-full flex-col justify-center border-s border-white/5 bg-surface-container-low px-8 py-16 md:w-1/2 md:px-16 md:py-24">
-          <h1 className="font-display mb-12 text-5xl leading-[0.85] font-black tracking-tighter break-words text-primary uppercase lg:text-[90px]">
+        <div className="relative z-10 flex w-full flex-col justify-center border-s border-fg/5 bg-surface-container-low px-8 py-16 md:w-1/2 md:px-16 md:py-24">
+          <h1 className="font-display mb-12 text-5xl leading-[0.85] font-black tracking-tighter break-words text-primary uppercase lg:text-[clamp(3rem,6vw,90px)]">
             <RichText text={about.text('header_title')} />
           </h1>
 
           <div className="mb-16 space-y-6">
             {paragraphs.map((para, i) => (
-              <p key={i} className={`${i === 0 ? 'text-lg font-bold lg:text-xl' : 'text-sm font-medium lg:text-[15px]'} leading-relaxed text-gray-400`}>
+              <p key={i} className={`${i === 0 ? 'text-lg font-bold lg:text-xl' : 'text-sm font-medium lg:text-[15px]'} leading-relaxed text-muted`}>
                 {para}
               </p>
             ))}
           </div>
 
-          <div className="mt-12 border-t border-white/10 pt-8">
+          <div className="mt-12 border-t border-fg/10 pt-8">
             <h2 className="mb-6 text-label-caps font-bold tracking-widest text-surface-tint uppercase">{about.text('arsenal_title')}</h2>
             <ul className="grid grid-cols-2 gap-6">
               {gear.map(({ key, icon: Icon }) =>
@@ -110,7 +110,7 @@ export default async function AboutPage() {
         </div>
 
         <div className="group relative mt-16 bg-surface-container-high p-8 md:p-12 lg:col-span-6 lg:col-start-7 lg:mt-0">
-          <div className="pointer-events-none absolute inset-0 border border-white/10 transition-colors duration-300 group-focus-within:border-primary-container" />
+          <div className="pointer-events-none absolute inset-0 border border-fg/10 transition-colors duration-300 group-focus-within:border-primary-container" />
           <ContactForm t={dict.about.form} />
         </div>
       </section>

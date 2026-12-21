@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import '../globals.css';
 import Navbar from '@/components/Navbar';
+import { themeScript } from '@/lib/theme';
 import JsonLd from '@/components/JsonLd';
 import { getDictionary } from '@/dictionaries';
 import { getContent } from '@/lib/data';
@@ -26,8 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#131314',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f3f2ee' },
+    { media: '(prefers-color-scheme: dark)', color: '#131314' },
+  ],
+  colorScheme: 'light dark',
 };
 
 export default async function RootLayout({ children }: LayoutProps<'/[locale]'>) {
@@ -39,7 +43,10 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
   const portrait = about.image('profile_image');
 
   return (
-    <html lang={locale} dir={dirOf(locale)} className={fontVariables}>
+    <html lang={locale} dir={dirOf(locale)} className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-screen flex-col bg-background text-on-background">
         <a
           href="#main"
@@ -53,6 +60,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
           nav={dict.nav}
           switchLabel={dict.switchLanguage}
           menuLabels={dict.menu}
+          themeLabel={dict.theme}
         />
         {children}
         <JsonLd

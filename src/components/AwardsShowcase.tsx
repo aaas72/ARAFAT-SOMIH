@@ -21,7 +21,7 @@ export default function AwardsShowcase({ locale, awards, title, closingNote, emp
 
   return (
     <div className="flex w-full flex-col bg-background lg:h-screen lg:flex-row lg:overflow-hidden">
-      <section className="relative h-[40vh] w-full overflow-hidden border-b border-white/5 bg-black lg:h-full lg:w-1/2 lg:border-e lg:border-b-0">
+      <section className="relative h-[40vh] w-full overflow-hidden border-b border-fg/5 bg-ink lg:h-full lg:w-1/2 lg:border-e lg:border-b-0">
         {withImages.map((award, i) => (
           <Image
             key={award.id}
@@ -37,7 +37,7 @@ export default function AwardsShowcase({ locale, awards, title, closingNote, emp
             }`}
           />
         ))}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent opacity-90" />
         <div className="relative z-10 flex h-full flex-col items-start justify-end p-8 lg:justify-center lg:p-0">
           <div className="w-full max-w-3xl px-8 lg:px-24 xl:px-32">
             {title}
@@ -48,7 +48,7 @@ export default function AwardsShowcase({ locale, awards, title, closingNote, emp
 
       <section className="scrollbar-none h-auto w-full bg-background lg:h-full lg:w-1/2 lg:overflow-y-auto">
         <div className="w-full max-w-3xl px-8 py-12 lg:px-24 lg:py-24 xl:px-32">
-          {awards.length === 0 && <p className="text-sm tracking-widest text-gray-500 uppercase">{emptyText}</p>}
+          {awards.length === 0 && <p className="text-sm tracking-widest text-subtle uppercase">{emptyText}</p>}
           <ol className="flex flex-col">
             {awards.map((award, i) => (
               <li
@@ -58,30 +58,30 @@ export default function AwardsShowcase({ locale, awards, title, closingNote, emp
                 onFocus={() => award.image && setActiveId(award.id)}
                 onClick={() => award.image && setActiveId(award.id)}
                 style={{ animationDelay: `${i * 60}ms` }}
-                className="group animate-fade-up flex cursor-pointer flex-col border-b border-white/5 py-8 outline-none md:flex-row md:items-baseline lg:py-10"
+                className="group animate-fade-up flex cursor-pointer flex-col border-b border-fg/5 py-8 outline-none md:flex-row md:items-baseline lg:py-10"
               >
                 <div className="mb-3 shrink-0 md:mb-0 md:w-24">
-                  <span className="font-mono text-xs tracking-tighter text-gray-600 transition-colors group-hover:text-primary-container group-focus:text-primary-container lg:text-sm">
+                  <span className="font-mono text-xs tracking-tighter text-faint transition-colors group-hover:text-accent group-focus:text-accent lg:text-sm">
                     {award.year}
                   </span>
                 </div>
                 <div className="flex-1 pe-6">
-                  <h2 className="font-display text-xl leading-[1.1] font-bold text-white transition-colors duration-300 group-hover:text-primary-container group-focus:text-primary-container lg:text-3xl">
+                  <h2 className="font-display text-xl leading-[1.1] font-bold text-fg transition-colors duration-300 group-hover:text-accent group-focus:text-accent lg:text-3xl">
                     {award.title[locale]}
                   </h2>
-                  <p className="mt-3 text-[9px] font-bold tracking-[0.2em] text-gray-500 uppercase opacity-60 lg:text-xs">{award.category[locale]}</p>
+                  <p className="mt-3 text-[9px] font-bold tracking-[0.2em] text-subtle uppercase opacity-60 lg:text-xs">{award.category[locale]}</p>
                 </div>
                 <ArrowRight
                   aria-hidden
                   size={24}
-                  className="hidden text-primary-container opacity-0 transition-all duration-300 group-hover:translate-x-3 group-hover:opacity-100 lg:block rtl:rotate-180 rtl:group-hover:-translate-x-3"
+                  className="hidden text-accent opacity-0 transition-all duration-300 group-hover:translate-x-3 group-hover:opacity-100 lg:block rtl:rotate-180 rtl:group-hover:-translate-x-3"
                 />
               </li>
             ))}
           </ol>
 
           {closingNote && (
-            <p className="mt-16 max-w-xs border-t border-white/5 pt-8 text-[9px] leading-relaxed tracking-[0.3em] text-gray-500 uppercase opacity-40 lg:mt-20 lg:pt-10 lg:text-[10px]">
+            <p className="mt-16 max-w-xs border-t border-fg/5 pt-8 text-[9px] leading-relaxed tracking-[0.3em] text-subtle uppercase opacity-40 lg:mt-20 lg:pt-10 lg:text-[10px]">
               {closingNote}
             </p>
           )}

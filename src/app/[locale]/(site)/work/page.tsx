@@ -32,7 +32,7 @@ export default async function WorkPage() {
 
       <section className="container mx-auto px-6 pb-16 md:px-12 lg:px-20 lg:pb-section-gap xl:px-32">
         {photos.length === 0 ? (
-          <p className="py-24 text-center text-sm tracking-widest text-gray-500 uppercase">{dict.work.empty}</p>
+          <p className="py-24 text-center text-sm tracking-widest text-subtle uppercase">{dict.work.empty}</p>
         ) : (
           <ul className="columns-1 gap-4 sm:columns-2 lg:columns-3 lg:gap-gutter">
             {photos.map((photo, i) => (
@@ -53,8 +53,8 @@ export default async function WorkPage() {
                     loading={i < 6 ? 'eager' : 'lazy'}
                     className="h-auto w-full object-cover transition-transform duration-700 ease-out lg:group-hover:scale-105"
                   />
-                  <span className="pointer-events-none absolute inset-0 border border-white/10 transition-colors duration-300 lg:group-hover:border-primary-container" />
-                  <span className="absolute end-4 bottom-4 bg-background/90 px-4 py-2 text-[11px] font-black tracking-widest text-white uppercase transition-opacity lg:end-6 lg:bottom-6 lg:px-6 lg:py-3 lg:text-body-md lg:opacity-0 lg:group-hover:opacity-100">
+                  <span className="pointer-events-none absolute inset-0 border border-fg/10 transition-colors duration-300 lg:group-hover:border-primary-container" />
+                  <span className="absolute end-4 bottom-4 bg-background/90 px-4 py-2 text-[11px] font-black tracking-widest text-fg uppercase transition-opacity lg:end-6 lg:bottom-6 lg:px-6 lg:py-3 lg:text-body-md lg:opacity-0 lg:group-hover:opacity-100">
                     {photo.title[locale]}
                   </span>
                 </Link>

@@ -30,8 +30,8 @@ export default async function AwardsPage() {
         awards={awards}
         emptyText={dict.awards.empty}
         title={
-          <h1 className="font-display animate-fade-up mb-6 text-3xl leading-[0.9] font-black tracking-tighter text-white uppercase mix-blend-difference lg:text-6xl lg:leading-none">
-            <RichText text={content.text('header_title')} highlightClass="text-primary-container" />
+          <h1 className="font-display animate-fade-up mb-6 text-3xl leading-[0.9] font-black tracking-tighter text-fg uppercase mix-blend-difference light:mix-blend-normal lg:text-6xl lg:leading-none">
+            <RichText text={content.text('header_title')} highlightClass="text-accent" />
           </h1>
         }
         closingNote={content.text('header_meta')}

@@ -42,12 +42,12 @@ export default function AwardsPanel({ locale, t, awards, notify }: Props) {
         <AwardForm key={editing === 'new' ? 'new' : editing.id} award={editing === 'new' ? null : editing} t={t} notify={notify} onDone={() => setEditing(null)} />
       )}
 
-      {awards.length === 0 && !editing && <p className="text-gray-500">{t.awards.empty}</p>}
+      {awards.length === 0 && !editing && <p className="text-subtle">{t.awards.empty}</p>}
 
       <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
         {awards.map((award) => (
-          <li key={award.id} className="group flex items-center gap-4 border border-white/5 bg-panel p-4 shadow-xl transition-colors hover:border-primary-container/30 md:gap-8 md:p-6">
-            <div className="relative aspect-square w-20 shrink-0 overflow-hidden border border-white/5 bg-black md:w-32">
+          <li key={award.id} className="group flex items-center gap-4 border border-fg/5 bg-panel p-4 shadow-xl transition-colors hover:border-primary-container/30 md:gap-8 md:p-6">
+            <div className="relative aspect-square w-20 shrink-0 overflow-hidden border border-fg/5 bg-ink md:w-32">
               {award.image ? (
                 <Image src={award.image.src} alt="" fill sizes="128px" className="object-cover transition-transform duration-700 group-hover:scale-110" />
               ) : (
@@ -56,15 +56,15 @@ export default function AwardsPanel({ locale, t, awards, notify }: Props) {
             </div>
             <div className="flex min-w-0 grow items-center justify-between gap-4">
               <div className="min-w-0 grow space-y-1">
-                <span className="text-2xl font-black text-primary-container opacity-50 transition-opacity group-hover:opacity-100 md:text-3xl">{award.year}</span>
+                <span className="text-2xl font-black text-accent opacity-50 transition-opacity group-hover:opacity-100 md:text-3xl">{award.year}</span>
                 <p className="w-full truncate text-sm font-black md:text-lg">{award.title[locale]}</p>
-                <p className="text-[10px] font-bold tracking-widest text-gray-500 uppercase">{award.category[locale]}</p>
+                <p className="text-[10px] font-bold tracking-widest text-subtle uppercase">{award.category[locale]}</p>
               </div>
               <div className="flex shrink-0 gap-2">
                 <button type="button" aria-label={t.actions.edit} onClick={() => setEditing(award)} className={`${iconButton} bg-primary-container text-black`}>
                   <Pencil size={15} />
                 </button>
-                <button type="button" aria-label={t.actions.delete} disabled={pending} onClick={() => remove(award)} className={`${iconButton} border border-primary-container/20 bg-black/70 text-primary-container`}>
+                <button type="button" aria-label={t.actions.delete} disabled={pending} onClick={() => remove(award)} className={`${iconButton} border border-primary-container/20 bg-panel text-accent`}>
                   <Trash2 size={15} />
                 </button>
               </div>
@@ -88,7 +88,7 @@ function AwardForm({ award, t, notify, onDone }: { award: Award | null; t: Admin
 
   return (
     <form action={submit} className="space-y-6 border border-primary-container/20 bg-panel p-6 shadow-2xl md:p-10">
-      <h3 className="text-lg font-black text-primary-container md:text-xl">{award ? t.awards.edit : t.awards.create}</h3>
+      <h3 className="text-lg font-black text-accent md:text-xl">{award ? t.awards.edit : t.awards.create}</h3>
       {award && <input type="hidden" name="id" value={award.id} />}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="space-y-3 lg:col-span-4">
